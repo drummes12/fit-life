@@ -64,9 +64,10 @@
 @layer components {
   /* Person button states */
   .person-btn {
-    background-color: oklch(11% 0.012 264 / 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background-color: oklch(13% 0.012 264 / 0.70);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid oklch(30% 0.014 264 / 0.5);
     transition:
       background-color 0.25s ease,
       color 0.25s ease,
@@ -80,9 +81,10 @@
 
   /* Plan tab states */
   .plan-tab {
-    background-color: oklch(11% 0.012 264 / 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background-color: oklch(13% 0.012 264 / 0.70);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid oklch(30% 0.014 264 / 0.5);
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
@@ -156,13 +158,13 @@
     transition: color 0.3s ease;
   }
 
-  /* Fixed bottom navigation bar */
+  /* Fixed bottom navigation bar — transparent so each button has its own blur */
   .bottom-nav {
     position: fixed;
     bottom: 0;
     inset-inline: 0;
     z-index: 50;
-    padding-bottom: calc(env(safe-area-inset-bottom) + 2rem);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
   }
 
   /* Stats grid — defined here so 'hidden' can cleanly override display */
