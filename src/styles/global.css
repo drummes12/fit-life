@@ -65,8 +65,6 @@
   /* Person button states */
   .person-btn {
     background-color: oklch(13% 0.012 264 / 0.70);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid oklch(30% 0.014 264 / 0.5);
     transition:
       background-color 0.25s ease,
@@ -82,8 +80,6 @@
   /* Plan tab states */
   .plan-tab {
     background-color: oklch(13% 0.012 264 / 0.70);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid oklch(30% 0.014 264 / 0.5);
     transition:
       background-color 0.2s ease,
@@ -229,4 +225,13 @@
     mix-blend-mode: overlay;
     pointer-events: none;
   }
+}
+
+/* ─────────────────────────────────────────
+   BACKDROP BLUR — outside @layer to beat
+   Tailwind v4's backdrop-filter composite reset
+───────────────────────────────────────── */
+.person-btn,
+.plan-tab {
+  backdrop-filter: blur(16px) saturate(120%);
 }
