@@ -1,0 +1,447 @@
+---
+import '../styles/global.css'
+import EstebanDieta from '../content/esteban-alimentacion.md'
+import EstebanEntrenamiento from '../content/esteban-entrenamiento.md'
+import MabelDieta from '../content/mabel-alimentacion.md'
+import MabelEntrenamiento from '../content/mabel-entrenamiento.md'
+
+const CYCLE = '31 mar – 15 abr 2026'
+const UPDATED = '1 abr 2026'
+
+const persons = [
+  {
+    id: 'esteban',
+    name: 'Esteban',
+    emoji: '🏋️‍♂️',
+    sub: '73.5 kg · 1.79 m',
+    goal: 'Brazos + definición'
+  },
+  {
+    id: 'mabel',
+    name: 'Mabel',
+    emoji: '🧘‍♀️',
+    sub: '60 kg · 1.61 m',
+    goal: 'Grasa + glúteos'
+  }
+]
+
+const stats: Record<
+  string,
+  Array<{ big: string; label: string; sub?: string }>
+> = {
+  'esteban-dieta': [
+    { big: '2250', label: 'kcal/día gym', sub: 'mín 2050' },
+    { big: '165g', label: 'proteína', sub: 'objetivo diario' },
+    { big: '3+', label: 'comidas', sub: '+ snack entreno' },
+    { big: '73.5', label: 'kg actual', sub: 'base 1 abr' }
+  ],
+  'esteban-entrenamiento': [
+    { big: '3–4', label: 'días / semana', sub: 'día 4 opcional' },
+    { big: '1h', label: 'por sesión', sub: 'aprox' },
+    { big: '4', label: 'bloques', sub: 'torso A·B + pierna + brazos' },
+    { big: '34', label: 'cm brazo', sub: 'medida base' }
+  ],
+  'mabel-dieta': [
+    { big: '1800', label: 'kcal/día gym', sub: 'mín 1650' },
+    { big: '130g', label: 'proteína', sub: 'objetivo diario' },
+    { big: '3+', label: 'comidas', sub: '+ snack entreno' },
+    { big: '60', label: 'kg actual', sub: 'base 1 abr' }
+  ],
+  'mabel-entrenamiento': [
+    { big: '4–5', label: 'días / semana', sub: 'día 5 opcional' },
+    { big: '1.5h', label: 'por sesión', sub: 'máx' },
+    { big: '5', label: 'bloques', sub: 'glúteo × 3 + torso + brazos' },
+    { big: '96.5', label: 'cm glúteo', sub: 'medida base' }
+  ]
+}
+---
+
+<!doctype html>
+<html lang='es'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <meta
+      name='description'
+      content='Plan de entrenamiento y alimentación — Esteban & Mabel'
+    />
+    <meta name='theme-color' content='#0d0f12' />
+    <title>FitLife · Esteban & Mabel</title>
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap'
+      rel='stylesheet'
+    />
+  </head>
+
+  <body class='bg-bg min-h-screen'>
+    <!-- ── NAV ─────────────────────────────────────── -->
+    <nav
+      class='sticky top-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border'
+    >
+      <div class='max-w-lg mx-auto px-4 h-12 flex items-center justify-between'>
+        <span
+          class='font-display font-extrabold text-sm tracking-[0.2em] uppercase text-accent'
+          style='transition: color 0.3s ease;'>FitLife</span
+        >
+        <div class='flex items-center gap-2'>
+          <span
+            class='w-1.5 h-1.5 rounded-full bg-live'
+            style='animation: livepulse 2s ease-in-out infinite;'></span>
+          <span class='text-[11px] text-muted font-medium tracking-wide'
+            >{CYCLE}</span
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── HERO HEADER ──────────────────────────────── -->
+    <header class='relative overflow-hidden noise-bg'>
+      <div class='absolute inset-0 bg-linear-to-br from-surface via-bg to-bg'>
+      </div>
+      <div
+        class='absolute inset-x-0 top-0 h-px'
+        style='background: linear-gradient(90deg, transparent, var(--accent), transparent); transition: background 0.3s ease;'
+        id='header-line'
+      >
+      </div>
+      <div class='relative max-w-lg mx-auto px-4 pt-8 pb-2'>
+        <p
+          class='text-[11px] text-muted uppercase tracking-[0.2em] font-semibold mb-3'
+        >
+          Ciclo activo &middot; {CYCLE}
+        </p>
+        <h1
+          id='hero-name'
+          class='font-display text-6xl text-text leading-none tracking-tight'
+          style='transition: color 0.3s ease;'
+        >
+          ESTEBAN
+        </h1>
+        <p id='hero-sub' class='text-muted text-sm mt-2'>
+          73.5 kg &middot; 1.79 m
+        </p>
+        <p
+          id='hero-goal'
+          class='text-xs mt-1 font-semibold'
+          style='color: var(--accent); transition: color 0.3s ease;'
+        >
+          Brazos + definici&oacute;n
+        </p>
+        <p class='text-[10px] text-border mt-3'>Actualizado {UPDATED}</p>
+      </div>
+    </header>
+
+    <!-- ── MAIN ─────────────────────────────────────── -->
+    <main class='max-w-lg mx-auto px-4 py-5 pb-36 space-y-3'>
+      <!-- Stats — editorial large numbers -->
+      {
+        Object.entries(stats).map(([key, items]) => (
+          <div id={`stats-${key}`} class='stats-panel hidden'>
+            {items.map((item) => (
+              <div class='bg-surface rounded-2xl border border-border p-4 space-y-1'>
+                <p class='stat-value font-display font-extrabold text-3xl leading-none tracking-tight'>
+                  {item.big}
+                </p>
+                <p class='text-[11px] text-text font-semibold uppercase tracking-wide leading-tight'>
+                  {item.label}
+                </p>
+                {item.sub && (
+                  <p class='text-[10px] text-muted leading-tight'>{item.sub}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        ))
+      }
+
+      <!-- Content panels -->
+      <div
+        id='panel-esteban-dieta'
+        class='content-panel hidden bg-surface rounded-2xl border border-border p-5
+               prose prose-sm prose-invert max-w-none fitprose
+               prose-headings:font-display prose-headings:tracking-tight
+               prose-h1:text-xl prose-h2:text-base prose-h3:text-sm
+               prose-li:my-0.5 prose-p:my-1.5 prose-ul:my-1 prose-ol:my-1
+               prose-strong:text-text
+               prose-table:w-full'
+      >
+        <EstebanDieta />
+      </div>
+
+      <div
+        id='panel-esteban-entrenamiento'
+        class='content-panel hidden bg-surface rounded-2xl border border-border p-5
+               prose prose-sm prose-invert max-w-none fitprose
+               prose-headings:font-display prose-headings:tracking-tight
+               prose-h1:text-xl prose-h2:text-base prose-h3:text-sm
+               prose-li:my-0.5 prose-p:my-1.5 prose-ul:my-1 prose-ol:my-1
+               prose-strong:text-text
+               prose-table:w-full'
+      >
+        <EstebanEntrenamiento />
+      </div>
+
+      <div
+        id='panel-mabel-dieta'
+        class='content-panel hidden bg-surface rounded-2xl border border-border p-5
+               prose prose-sm prose-invert max-w-none fitprose
+               prose-headings:font-display prose-headings:tracking-tight
+               prose-h1:text-xl prose-h2:text-base prose-h3:text-sm
+               prose-li:my-0.5 prose-p:my-1.5 prose-ul:my-1 prose-ol:my-1
+               prose-strong:text-text
+               prose-table:w-full'
+      >
+        <MabelDieta />
+      </div>
+
+      <div
+        id='panel-mabel-entrenamiento'
+        class='content-panel hidden bg-surface rounded-2xl border border-border p-5
+               prose prose-sm prose-invert max-w-none fitprose
+               prose-headings:font-display prose-headings:tracking-tight
+               prose-h1:text-xl prose-h2:text-base prose-h3:text-sm
+               prose-li:my-0.5 prose-p:my-1.5 prose-ul:my-1 prose-ol:my-1
+               prose-strong:text-text
+               prose-table:w-full'
+      >
+        <MabelEntrenamiento />
+      </div>
+    </main>
+
+    <!-- ── FOOTER ────────────────────────────────────── -->
+    <footer class='max-w-lg mx-auto px-4 pb-4 pt-4 text-center'>
+      <div class='border-t border-border pt-6 space-y-1'>
+        <p class='text-[11px] text-muted'>
+          Gu&iacute;a asistida &middot; Ajustar seg&uacute;n evoluci&oacute;n,
+          salud y adherencia.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ── BOTTOM NAV ──────────────────────────────── -->
+    <nav class='bottom-nav'>
+      <div class='max-w-lg mx-auto'>
+        <!-- Row 1: person selector -->
+        <div class='flex gap-1.5 px-3 pt-2 pb-1'>
+          <button
+            class='person-btn flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl
+                   font-semibold text-muted overflow-hidden relative'
+            data-person='esteban'
+          >
+            <span
+              class='absolute inset-x-0 top-0 h-0.5 accent-line opacity-0'
+              data-indicator></span>
+            <span class='text-xl leading-none'
+              >&zwj;&#x1F3CB;&#xFE0F;&#x200D;&#x2642;&#xFE0F;</span
+            >
+            <span class='font-display text-xl leading-none'>Esteban</span>
+          </button>
+          <button
+            class='person-btn flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl
+                   font-semibold text-muted overflow-hidden relative'
+            data-person='mabel'
+          >
+            <span
+              class='absolute inset-x-0 top-0 h-0.5 accent-line opacity-0'
+              data-indicator></span>
+            <span class='text-xl leading-none'
+              >&#x1F9D8;&#x200D;&#x2640;&#xFE0F;</span
+            >
+            <span class='font-display text-xl leading-none'>Mabel</span>
+          </button>
+        </div>
+        <!-- Row 2: plan tabs -->
+        <div class='flex gap-1.5 px-3 pb-2'>
+          <button
+            class='plan-tab flex-1 py-2 rounded-xl text-xs font-semibold text-muted text-center'
+            data-plan='dieta'
+          >
+            &#x1F957; Dieta
+          </button>
+          <button
+            class='plan-tab flex-1 py-2 rounded-xl text-xs font-semibold text-muted text-center'
+            data-plan='entrenamiento'
+          >
+            &#x1F3C3; Entrenamiento
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <style>
+      @keyframes livepulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.8);
+        }
+      }
+    </style>
+
+    <script>
+      /* ── Accent tokens per person ── */
+      const ACCENTS: Record<string, [string, string, string]> = {
+        esteban: [
+          'oklch(68% 0.22 215)',
+          'oklch(68% 0.22 215 / 0.12)',
+          'oklch(68% 0.22 215 / 0.25)'
+        ],
+        mabel: [
+          'oklch(68% 0.22 350)',
+          'oklch(68% 0.22 350 / 0.12)',
+          'oklch(68% 0.22 350 / 0.25)'
+        ]
+      }
+
+      /* ── Hero data per person ── */
+      const HERO_DATA: Record<
+        string,
+        { name: string; sub: string; goal: string }
+      > = {
+        esteban: {
+          name: 'ESTEBAN',
+          sub: '73.5 kg · 1.79 m',
+          goal: 'Brazos + definición'
+        },
+        mabel: { name: 'MABEL', sub: '60 kg · 1.61 m', goal: 'Grasa + glúteos' }
+      }
+
+      let activePerson = 'esteban'
+      let activePlan = 'dieta'
+
+      function setAccent(person: string): void {
+        const [a, am, ag] = ACCENTS[person]
+        const root = document.documentElement
+        root.style.setProperty('--accent', a)
+        root.style.setProperty('--accent-muted', am)
+        root.style.setProperty('--accent-glow', ag)
+      }
+
+      function updateUI(): void {
+        setAccent(activePerson)
+
+        /* Hero */
+        const hd = HERO_DATA[activePerson]
+        const heroName = document.getElementById('hero-name')
+        const heroSub = document.getElementById('hero-sub')
+        const heroGoal = document.getElementById('hero-goal')
+        if (heroName) heroName.textContent = hd.name
+        if (heroSub) heroSub.textContent = hd.sub
+        if (heroGoal) heroGoal.textContent = hd.goal
+
+        /* Person buttons */
+        document.querySelectorAll<HTMLElement>('.person-btn').forEach((btn) => {
+          const isActive = btn.dataset.person === activePerson
+          btn.classList.toggle('is-active', isActive)
+          const ind = btn.querySelector<HTMLElement>('[data-indicator]')
+          if (ind) ind.style.opacity = isActive ? '1' : '0'
+        })
+
+        /* Plan tabs */
+        document.querySelectorAll<HTMLElement>('.plan-tab').forEach((tab) => {
+          tab.classList.toggle('is-active', tab.dataset.plan === activePlan)
+        })
+
+        /* Stats panels */
+        document
+          .querySelectorAll('.stats-panel')
+          .forEach((el) => el.classList.add('hidden'))
+        document
+          .getElementById(`stats-${activePerson}-${activePlan}`)
+          ?.classList.remove('hidden')
+
+        /* Content panels */
+        document
+          .querySelectorAll('.content-panel')
+          .forEach((el) => el.classList.add('hidden'))
+        document
+          .getElementById(`panel-${activePerson}-${activePlan}`)
+          ?.classList.remove('hidden')
+      }
+
+      document.querySelectorAll<HTMLElement>('.person-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePerson = btn.dataset.person ?? 'esteban'
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+          updateUI()
+        })
+      })
+
+      document.querySelectorAll<HTMLElement>('.plan-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activePlan = tab.dataset.plan ?? 'dieta'
+          updateUI()
+        })
+      })
+
+      updateUI()
+
+      /* ── Section navigator: pills that show one h2-section at a time ── */
+      function initSectionNav(): void {
+        document
+          .querySelectorAll<HTMLElement>('.content-panel')
+          .forEach((panel) => {
+            const h1 = panel.querySelector<HTMLElement>('h1')
+            const h2s = Array.from(panel.querySelectorAll<HTMLElement>('h2'))
+            if (h2s.length < 2) return
+
+            /* Wrap each h2 + its following content (until next h2) into a block */
+            const blocks: HTMLDivElement[] = []
+            h2s.forEach((h2, idx) => {
+              const block = document.createElement('div')
+              block.className = 'section-block'
+              if (idx > 0) block.setAttribute('hidden', '')
+
+              const nodes: Element[] = [h2]
+              let node = h2.nextElementSibling
+              while (node && node.tagName !== 'H2') {
+                nodes.push(node)
+                node = node.nextElementSibling
+              }
+
+              h2.insertAdjacentElement('beforebegin', block)
+              nodes.forEach((el) => block.appendChild(el))
+              blocks.push(block)
+            })
+
+            /* Build pill nav */
+            const nav = document.createElement('nav')
+            nav.className = 'section-nav not-prose'
+
+            blocks.forEach((block, idx) => {
+              const heading = block.querySelector('h2')
+              const pill = document.createElement('button')
+              pill.className = 'section-pill' + (idx === 0 ? ' is-active' : '')
+              pill.textContent =
+                heading?.textContent?.trim() ?? `Sección ${idx + 1}`
+
+              pill.addEventListener('click', () => {
+                nav
+                  .querySelectorAll('.section-pill')
+                  .forEach((p) => p.classList.remove('is-active'))
+                pill.classList.add('is-active')
+                blocks.forEach((b, i) => {
+                  if (i === idx) b.removeAttribute('hidden')
+                  else b.setAttribute('hidden', '')
+                })
+              })
+
+              nav.appendChild(pill)
+            })
+
+            /* Insert pill nav right after the h1 title */
+            if (h1) h1.insertAdjacentElement('afterend', nav)
+            else panel.prepend(nav)
+          })
+      }
+
+      initSectionNav()
+    </script>
+  </body>
+</html>

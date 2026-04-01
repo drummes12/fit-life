@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+
+/* ─────────────────────────────────────────
+   THEME TOKENS — static values
+───────────────────────────────────────── */
+@theme {
+  /* Fonts */
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
+
+  /* Dark surface palette */
+  --color-bg: oklch(9% 0.01 264);
+  --color-surface: oklch(13% 0.012 264);
+  --color-raised: oklch(17% 0.014 264);
+  --color-border: oklch(24% 0.014 264);
+  --color-muted: oklch(50% 0.014 264);
+  --color-text: oklch(94% 0.005 264);
+  --color-subtle: oklch(72% 0.008 264);
+
+  /* Green for "active cycle" indicator */
+  --color-live: oklch(72% 0.18 145);
+}
+
+/* ─────────────────────────────────────────
+   DYNAMIC ACCENT — references CSS vars
+   Updated by JS when switching persons
+───────────────────────────────────────── */
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-glow: var(--accent-glow);
+}
+
+/* ─────────────────────────────────────────
+   ROOT DEFAULTS — Esteban (electric blue)
+───────────────────────────────────────── */
+:root {
+  --accent: oklch(68% 0.22 215);
+  --accent-muted: oklch(68% 0.22 215 / 0.12);
+  --accent-glow: oklch(68% 0.22 215 / 0.25);
+}
+
+/* ─────────────────────────────────────────
+   BASE STYLES
+───────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─────────────────────────────────────────
+   COMPONENT UTILITIES
+───────────────────────────────────────── */
+@layer components {
+  /* Person button states */
+  .person-btn {
+    background-color: oklch(11% 0.012 264 / 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .person-btn.is-active {
+    background-color: var(--accent-muted);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent-glow);
+  }
+
+  /* Plan tab states */
+  .plan-tab {
+    background-color: oklch(11% 0.012 264 / 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .plan-tab.is-active {
+    background-color: var(--accent-muted);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  }
+
+  /* Stat value — transitions color when accent changes */
+  .stat-value {
+    color: var(--accent);
+    transition: color 0.3s ease;
+    font-family: var(--font-display);
+  }
+
+  /* Glowing accent line below active tab */
+  .accent-line {
+    background-color: var(--accent);
+    transition: background-color 0.3s ease;
+  }
+
+  /* Prose overrides for dark background */
+  .fitprose {
+    --tw-prose-body: oklch(80% 0.006 264);
+    --tw-prose-headings: var(--accent);
+    --tw-prose-bold: oklch(94% 0.005 264);
+    --tw-prose-bullets: var(--accent);
+    --tw-prose-counters: var(--accent);
+    --tw-prose-links: var(--accent);
+    --tw-prose-hr: var(--color-border);
+    --tw-prose-quotes: oklch(72% 0.008 264);
+    --tw-prose-quote-borders: var(--accent-muted);
+    --tw-prose-code: oklch(82% 0.01 264);
+    --tw-prose-pre-bg: var(--color-raised);
+    --tw-prose-th-borders: var(--color-border);
+    --tw-prose-td-borders: var(--color-border);
+    /* Invert base */
+    --tw-prose-invert-headings: var(--accent);
+    --tw-prose-invert-body: oklch(80% 0.006 264);
+    --tw-prose-invert-bold: oklch(94% 0.005 264);
+  }
+
+  /* Table header accent */
+  .fitprose thead th {
+    color: var(--accent) !important;
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    border-bottom-color: var(--accent-muted) !important;
+  }
+
+  .fitprose table {
+    font-size: 0.8rem;
+    width: 100%;
+  }
+
+  .fitprose tbody tr {
+    border-color: var(--color-border) !important;
+  }
+
+  .fitprose h2 {
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--color-border);
+    transition: color 0.3s ease;
+  }
+
+  .fitprose h3 {
+    color: oklch(80% 0.006 264) !important;
+    transition: color 0.3s ease;
+  }
+
+  /* Fixed bottom navigation bar */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 50;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 2rem);
+  }
+
+  /* Stats grid — defined here so 'hidden' can cleanly override display */
+  .stats-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .stats-panel.hidden {
+    display: none;
+  }
+
+  /* Section navigator — horizontal pill bar inside content panels */
+  .section-nav {
+    display: flex;
+    gap: 0.375rem;
+    overflow-x: auto;
+    padding: 0.5rem 0 0.875rem;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .section-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-pill {
+    flex-shrink: 0;
+    padding: 0.35rem 0.8rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    color: var(--color-muted);
+    background-color: var(--color-raised);
+    border: 1px solid var(--color-border);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .section-pill.is-active {
+    background-color: var(--accent-muted);
+    color: var(--accent);
+    border-color: var(--accent-muted);
+  }
+
+  .section-block[hidden] {
+    display: none !important;
+  }
+
+  /* Noise texture overlay for header */
+  .noise-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+}
