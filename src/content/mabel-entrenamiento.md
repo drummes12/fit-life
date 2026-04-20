@@ -2,17 +2,17 @@
 
 ## Contexto
 
-- Fecha: 2026-03-31
+- Fecha: 2026-04-19 · Ciclo: 19 abr – 03 may 2026
 - Objetivo: eliminar grasa y desarrollar glúteos
-- Prioridad secundaria: bajar abdomen y brazo
+- Prioridad secundaria: bajar abdomen y brazo al máximo
 - Disponibilidad: 4 días normalmente, idealmente 5
 - Duración por sesión: 1 a 1.5 horas
-- Equipo: gym con máquinas y básicos
 - Molestias: hombros y espalda baja/lumbar algunas veces
+- Progreso: cintura -0.5 cm, abdomen bajo -1 cm, glúteo +0.5 cm, cuádriceps +1 cm c/lado
 
 ## Objetivo del bloque
 
-Prioridad al desarrollo de glúteos y piernas. Trabajo suficiente para torso y brazos. Ejercicios más amigables para zona lumbar y hombros.
+Seguir reduciendo cintura y abdomen bajo mientras se aumenta el estímulo en glúteos y piernas, sin irritar la zona lumbar.
 
 ## Indicaciones generales
 
@@ -30,8 +30,6 @@ Prioridad al desarrollo de glúteos y piernas. Trabajo suficiente para torso y b
 - **Día 4** — Torso + brazo + abdomen
 - **Día 5** *(opcional)* — Glúteo accesorio y cardio suave
 
----
-
 ## Día 1 — Glúteo y femoral
 
 | Ejercicio | Series × Reps |
@@ -39,11 +37,9 @@ Prioridad al desarrollo de glúteos y piernas. Trabajo suficiente para torso y b
 | Hip thrust en máquina o barra | 4 × 8–12 |
 | Peso muerto rumano con mancuernas | 3 × 8–10 |
 | Curl femoral sentado o acostado | 3 × 10–12 |
-| Patada de glúteo en polea o máquina | 3 × 12–15 c/lado (+1 serie lado izq. si hay menos activación) |
-| Abducción en máquina | 3 × 15–20 |
+| Patada de glúteo en polea o máquina | 3 × 12–15 c/lado |
+| Abducción en máquina | 4 × 15–20 |
 | Plancha | 3 rondas |
-
----
 
 ## Día 2 — Torso superior
 
@@ -57,20 +53,16 @@ Prioridad al desarrollo de glúteos y piernas. Trabajo suficiente para torso y b
 | Curl de bíceps en polea o mancuerna | 2 × 10–12 |
 | Tríceps en cuerda | 2 × 10–12 |
 
----
-
 ## Día 3 — Glúteo y cuádriceps
 
 | Ejercicio | Series × Reps |
 |-----------|---------------|
-| Sentadilla goblet o prensa | 3 × 10–12 |
+| Prensa o sentadilla goblet | 4 × 10–12 |
 | Hip thrust ligero o puente de glúteo | 3 × 10–12 |
 | Extensión de cuádriceps | 3 × 12–15 |
 | Zancada estática o split squat corto | 2 × 10 c/pierna (+1 serie lado izq. si hay diferencia) |
 | Abducción en máquina | 3 × 15–20 |
 | Gemelos en máquina | 3 × 12–15 |
-
----
 
 ## Día 4 — Torso, brazos y abdomen
 
@@ -84,8 +76,6 @@ Prioridad al desarrollo de glúteos y piernas. Trabajo suficiente para torso y b
 | Crunch en máquina o polea | 3 × 12–15 |
 | Plancha lateral | 2 rondas por lado |
 
----
-
 ## Día 5 opcional — Glúteo accesorio
 
 | Ejercicio | Series × Reps |
@@ -95,10 +85,9 @@ Prioridad al desarrollo de glúteos y piernas. Trabajo suficiente para torso y b
 | Hip thrust bombeo | 3 × 15 |
 | Caminata inclinada suave o bicicleta | 10–20 minutos |
 
----
-
 ## Progresión
 
-- Priorizar progresión en hip thrust, prensa y ejercicios de glúteo sin sacrificar técnica
+- Priorizar progresión en hip thrust, prensa y abducción sin perder técnica
 - Si aparece molestia lumbar → reducir carga y revisar postura
 - Si aparece molestia de hombro → usar máquinas guiadas y agarres neutros
+- Próximo control: activación de glúteo, molestias lumbares, rendimiento en prensa/hip thrust y cambios en cintura/abdomen bajo

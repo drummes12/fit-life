@@ -2,117 +2,101 @@
 
 ## Contexto
 
-- Fecha: 2026-03-31
+- Fecha: 2026-04-19 · Ciclo: 19 abr – 03 may 2026
 - Objetivo principal: crecimiento en brazos y definición.
-- Peso actual: 73.5 kg · Estatura: 1.79 m
-- Medidas: abdomen 83 cm · brazo 34 cm · glúteo 93 cm · cuádriceps 58/56 cm
+- Peso actual: 74 kg · Estatura: 1.79 m
+- Progreso: brazo +1 cm, hombro +3 cm, abdomen -0.5 cm, cuádriceps 58/58
 - Preferencias: banano, plátano, pasta, carne.
 - Evitar: comida de mar, brócoli, ahuyama, tubérculos.
 
 ## Objetivo
 
-Crear una base de alimentación alta en proteína, sostenible y compatible con definición gradual sin comprometer el rendimiento en entrenamiento.
+Mantener una recomposición positiva, siguiendo subiendo brazo, hombro y pectoral sin perder el control del abdomen.
 
 ## Calorías estimadas
 
-- Rango inicial: **2050 a 2250 kcal/día**
-- Día con gym: 2150 a 2250 kcal
-- Día de descanso: 1950 a 2050 kcal
-- Proteína objetivo: **150 a 165 g diarios**
+- Rango sugerido: **2100 a 2300 kcal/día**
+- Día con gym: 2200 a 2300 kcal
+- Día de descanso: 2000 a 2100 kcal
+- Proteína objetivo: **155 a 170 g diarios**
 - Grasas objetivo: 55 a 65 g diarios
-- Carbohidratos: más altos en días con gym, moderados en descanso
+- Carbohidratos: altos antes/después de entrenar, moderados en descanso
 
-## Distribución general
+## Distribución general de comidas
 
 - 3 comidas principales
 - 1 comida alrededor del entrenamiento o merienda alta en proteína
-- En días con gym: concentrar más carbohidratos antes y después de entrenar
-- En días de descanso: mantener proteína alta y reducir carbohidratos
-- Si hay más hambre: priorizar verduras toleradas y proteína magra
-
----
+- En días con gym: concentrar carbohidratos antes y después de entrenar
+- En días de descanso: sostener proteína y bajar parte del carbohidrato
 
 ## Día con gym
 
 ### Comida 1
 
 - 3 huevos enteros + 3 claras
-- 60 g de avena en agua o leche deslactosada
+- 60 a 70 g de avena
 - 1 banano
-- Café o té sin azúcar
+- Café o té si lo deseas
 
 ### Comida 2
 
-- 150 a 180 g de pechuga de pollo, carne magra o lomo de cerdo
-- 120 a 150 g de arroz cocido o pasta cocida
-- Ensalada con lechuga, tomate, zanahoria, pepino o espinaca
-- 1 cucharadita de aceite de oliva o aguacate en porción moderada
+- 160 a 190 g de pollo, carne magra o lomo de cerdo
+- 130 a 170 g de arroz cocido o pasta cocida
+- Verduras toleradas
+- 1 cucharadita de aceite de oliva o una porción moderada de aguacate
 
 ### Pre o post entreno
 
 - 1 yogurt griego natural o proteína fácil de consumir
-- 1 banano o porción moderada de fruta
+- 1 fruta
 - Si usas creatina: mantener dosis diaria constante
 
 ### Comida 3
 
 - 180 a 220 g de carne magra o pollo
-- 120 a 180 g de pasta cocida o arroz cocido
+- 130 a 180 g de arroz o pasta cocida
 - Verduras toleradas en cantidad moderada
 
 ### Comida 4 (opcional)
 
-- Omelette de claras con queso bajo en grasa
+- Omelette de claras
 - O yogurt griego
-- O una porción adicional de carne magra
-
----
+- O una porción extra de proteína magra si el día quedó corto
 
 ## Día de descanso
 
 ### Comida 1
 
 - 3 huevos enteros + 2 claras
-- 40 g de avena
+- 40 a 50 g de avena
 - 1 fruta
-- Café o té sin azúcar
 
 ### Comida 2
 
-- 160 a 200 g de pollo, carne magra o lomo de cerdo
-- 80 a 120 g de arroz cocido o pasta cocida
-- Ensalada o verduras toleradas
-- 1 cucharadita de aceite de oliva o aguacate
+- 170 a 200 g de pollo, carne magra o lomo de cerdo
+- 80 a 120 g de arroz o pasta cocida
+- Verduras toleradas
 
 ### Comida 3
 
 - 180 a 220 g de proteína magra
-- Verduras toleradas en cantidad moderada
-- Si hay hambre: agregar 60 a 100 g de arroz o pasta cocida
+- Verduras toleradas
+- Si hay mucha hambre o fatiga: agregar 60 a 100 g de arroz o pasta cocida
 
 ### Comida 4 (opcional)
 
-- Yogurt griego o queso bajo en grasa
+- Yogurt griego
 - O claras de huevo
-- O porción pequeña de proteína magra
-
----
+- O queso bajo en grasa si lo toleras
 
 ## Equivalencias de proteína
 
-- 150 g pechuga de pollo ≈ 150 g lomo de cerdo magro ≈ 170 g carne magra ≈ 2 huevos + 180 g claras
+- 160 g pechuga de pollo ≈ 160 g lomo de cerdo magro ≈ 180 g carne magra ≈ 2 huevos + 200 g claras
 - 180 g pollo ≈ 200 g carne magra con algo más de grasa
-
-## Opciones de reemplazo
-
-- **Proteínas:** pollo, carne magra, lomo de cerdo, huevos
-- **Carbohidratos:** arroz, pasta, plátano maduro en porción controlada, avena
-- **Frutas:** banano, manzana, fresas, piña
-- **Verduras:** espinaca, lechuga, pepino, tomate, zanahoria, habichuela
 
 ## Observaciones
 
-- Mantener hidratación alta durante el día
-- Priorizar proteína en cada comida
-- Si el hambre sube mucho: aumentar verduras toleradas y proteína antes de subir ultraprocesados
-- Si el rendimiento cae: revisar carbohidratos del pre y post entreno
+- Por cómo vienen las medidas, no conviene recortar más comida por ahora
+- Si el abdomen sigue bajando y el rendimiento se mantiene, este rango está funcionando
+- Si en este bloque sube la cintura con rapidez, recortar 20 a 30 g de carbohidrato en descanso
+- Próximo control: peso, abdomen, brazo, hombro, pectoral y sensación de fuerza en torso/brazos

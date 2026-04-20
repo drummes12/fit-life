@@ -5,22 +5,22 @@ import EstebanEntrenamiento from '../content/esteban-entrenamiento.md'
 import MabelDieta from '../content/mabel-alimentacion.md'
 import MabelEntrenamiento from '../content/mabel-entrenamiento.md'
 
-const CYCLE = '31 mar – 15 abr 2026'
-const UPDATED = '1 abr 2026'
+const CYCLE = '19 abr – 03 may 2026'
+const UPDATED = '19 abr 2026'
 
 const persons = [
   {
     id: 'esteban',
     name: 'Esteban',
     emoji: '🏋️‍♂️',
-    sub: '73.5 kg · 1.79 m',
+    sub: '74 kg · 1.79 m',
     goal: 'Brazos + definición'
   },
   {
     id: 'mabel',
     name: 'Mabel',
     emoji: '🧘‍♀️',
-    sub: '60 kg · 1.61 m',
+    sub: '61 kg · 1.61 m',
     goal: 'Grasa + glúteos'
   }
 ]
@@ -30,28 +30,28 @@ const stats: Record<
   Array<{ big: string; label: string; sub?: string }>
 > = {
   'esteban-dieta': [
-    { big: '2250', label: 'kcal/día gym', sub: 'mín 2050' },
-    { big: '165g', label: 'proteína', sub: 'objetivo diario' },
+    { big: '2300', label: 'kcal/día gym', sub: 'mín 2100' },
+    { big: '170g', label: 'proteína', sub: 'objetivo diario' },
     { big: '3+', label: 'comidas', sub: '+ snack entreno' },
-    { big: '73.5', label: 'kg actual', sub: 'base 1 abr' }
+    { big: '74', label: 'kg actual', sub: 'base 19 abr' }
   ],
   'esteban-entrenamiento': [
     { big: '3–4', label: 'días / semana', sub: 'día 4 opcional' },
     { big: '1h', label: 'por sesión', sub: 'aprox' },
     { big: '4', label: 'bloques', sub: 'torso A·B + pierna + brazos' },
-    { big: '34', label: 'cm brazo', sub: 'medida base' }
+    { big: '35', label: 'cm brazo', sub: '+1 cm vs ciclo ant.' }
   ],
   'mabel-dieta': [
-    { big: '1800', label: 'kcal/día gym', sub: 'mín 1650' },
+    { big: '1850', label: 'kcal/día gym', sub: 'mín 1700' },
     { big: '130g', label: 'proteína', sub: 'objetivo diario' },
     { big: '3+', label: 'comidas', sub: '+ snack entreno' },
-    { big: '60', label: 'kg actual', sub: 'base 1 abr' }
+    { big: '61', label: 'kg actual', sub: 'base 19 abr' }
   ],
   'mabel-entrenamiento': [
     { big: '4–5', label: 'días / semana', sub: 'día 5 opcional' },
     { big: '1.5h', label: 'por sesión', sub: 'máx' },
     { big: '5', label: 'bloques', sub: 'glúteo × 3 + torso + brazos' },
-    { big: '96.5', label: 'cm glúteo', sub: 'medida base' }
+    { big: '97', label: 'cm glúteo', sub: '+0.5 cm vs ciclo ant.' }
   ]
 }
 ---
@@ -120,7 +120,7 @@ const stats: Record<
           ESTEBAN
         </h1>
         <p id='hero-sub' class='text-muted text-sm mt-2'>
-          73.5 kg &middot; 1.79 m
+          74 kg &middot; 1.79 m
         </p>
         <p
           id='hero-goal'
@@ -306,10 +306,10 @@ const stats: Record<
       > = {
         esteban: {
           name: 'ESTEBAN',
-          sub: '73.5 kg · 1.79 m',
+          sub: '74 kg · 1.79 m',
           goal: 'Brazos + definición'
         },
-        mabel: { name: 'MABEL', sub: '60 kg · 1.61 m', goal: 'Grasa + glúteos' }
+        mabel: { name: 'MABEL', sub: '61 kg · 1.61 m', goal: 'Grasa + glúteos' }
       }
 
       let activePerson = 'esteban'
